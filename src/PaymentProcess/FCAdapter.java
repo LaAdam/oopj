@@ -40,4 +40,8 @@ public static class FastPayException extends RuntimeException {
         return(true);
     }
 
+    @Override
+    public String getName() {
+return "FastClient";    }
+
 }

@@ -33,4 +33,9 @@ public Boolean Refund(BigDecimal amount, String bookingId) {
     }
 }
 
+@Override
+public String getName() {
+return "GlobalPay";
+}
+
 }
