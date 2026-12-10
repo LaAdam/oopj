@@ -1,8 +1,11 @@
-package PaymentProcess;
+package Pricing.Policy;
 
 import java.math.BigDecimal;
 
+import Pricing.Policy.PricingPolicy;
+
 public class StandardPolicy implements PricingPolicy{
+    
 
     @Override
     public BigDecimal calculateFinalPrice(BigDecimal amount) {
