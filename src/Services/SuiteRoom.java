@@ -6,11 +6,6 @@ public class SuiteRoom extends Room {
     }
 
     @Override
-    public RoomPricing CalculatePrice() {
-        return null; // for you bro
-    }
-
-    @Override
     public BigDecimal CalculateRoomCharges(int night) {
         return null; // for you bro
     }
