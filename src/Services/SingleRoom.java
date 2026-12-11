@@ -6,10 +6,7 @@ public class SingleRoom extends Room {
         super(roomNumber, status);
     }
 
-    @Override
-    public RoomPricing CalculatePrice() {
-        return null; //adam
-    }
+  
 
     @Override
     public BigDecimal CalculateRoomCharges(int night) {
