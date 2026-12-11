@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 
 import DataTypes.DateRange;
 import Guests.MembershipLevel;
-import Pricing.Policy.PricingPolicy;
 
 public class RamadanPolicy implements PricingPolicy {
 
