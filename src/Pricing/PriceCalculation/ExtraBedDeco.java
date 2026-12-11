@@ -7,7 +7,7 @@ public class ExtraBedDeco extends ExtraDecorator{
     private BigDecimal price = BigDecimal.valueOf(15);
     private int nights;
 
-    ExtraBedDeco(PriceCalculator calculator,int nights){
+    public ExtraBedDeco(PriceCalculator calculator,int nights){
     super(calculator);
     this.nights = nights;
     }

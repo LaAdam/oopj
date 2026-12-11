@@ -1,6 +1,7 @@
 package Pricing.Policy;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.Period;
@@ -28,7 +29,7 @@ public class StandardPolicy implements PricingPolicy{
         default:
             break;
     }
-    return amount;
+    return amount.multiply(BigDecimal.valueOf(1.16).setScale(2,RoundingMode.HALF_UP));
 }
 
     @Override
