@@ -35,7 +35,7 @@ public abstract class Room {
         this.status = RoomStatus.AVAILABLE;
     }
 
-    public abstract RoomPricing CalculatePrice();
+    
 
     public abstract BigDecimal CalculateRoomCharges(int night);
 
