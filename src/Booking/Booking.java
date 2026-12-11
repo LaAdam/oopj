@@ -1,0 +1,105 @@
+package Booking;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+
+import DataTypes.DateRange;
+import Guests.Guest;
+import Pricing.Policy.PoliciesManager;
+import Pricing.PriceCalculation.BaseRoomPriceCalculator;
+import Pricing.PriceCalculation.ExtraBedDeco;
+import Pricing.PriceCalculation.LateCheckoutDeco;
+import Pricing.PriceCalculation.PickupDeco;
+import Pricing.PriceCalculation.PriceCalculator;
+import Services.Room;
+
+public class Booking {
+    private String bookingId;
+    private Guest guest;
+    private Room room;
+    private List<String> extras;
+    private String specialRequests;
+    private BigDecimal totalAmount;
+    private BigDecimal refundedAmount = BigDecimal.ZERO;
+    private BookingState state;
+    //observers
+    private DateRange dateRange;
+
+
+    private Booking(Builder builder){
+    this.bookingId = builder.bookingId;
+    this.guest = builder.guest;
+    this.room = builder.room;
+    this.extras = new ArrayList<>(builder.extras);
+    this.specialRequests = builder.specialRequests;
+    this.totalAmount = builder.totalAmount;
+    this.dateRange = builder.dateRange;
+    this.state = BookingState.PENDING;
+    }
+
+
+    //  BUILDER
+
+    public static class Builder{
+
+
+    private String bookingId;
+    private Guest guest;
+    private Room room;
+
+
+    private List<String> extras=new ArrayList<>();
+    private String specialRequests;
+    private BookingState state;
+
+    private BigDecimal totalAmount;
+    PriceCalculator Calcu;
+    PoliciesManager policiesManager;
+
+
+    //observers
+    private DateRange dateRange;
+
+    public Builder(String bookId,Guest guest,Room room,LocalDate checkin,int nights){
+     this.bookingId = bookId;
+     this.guest = guest;
+     this.room = room;
+     dateRange = new DateRange(checkin, nights);
+     this.Calcu = new BaseRoomPriceCalculator(room, nights);
+     
+
+    }
+
+    public Builder specialRequests(String req){
+        this.specialRequests = req;
+        return this;
+    }
+    public Builder addExtraBed(){
+        int nights = (int) ChronoUnit.DAYS.between(dateRange.getFirst(), dateRange.getSecond());
+        this.Calcu = new ExtraBedDeco(this.Calcu, nights);
+        this.extras.add("Extra Bed");
+        return this;
+    }
+    public Builder addAirportPickup(){
+        this.Calcu = new PickupDeco(this.Calcu);
+        this.extras.add("Airport Pickup");
+        return this;
+    }
+    public Builder addLateCheckout(){
+        this.Calcu = new LateCheckoutDeco(this.Calcu);
+        this.extras.add("Late Checkout");
+        return this;
+    }
+
+    public Booking build(){
+        this.totalAmount = Calcu.calculatePrice();
+        return new Booking(this);}
+     
+ 
+    }
+
+
+}

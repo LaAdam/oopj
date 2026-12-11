@@ -1,7 +1,6 @@
 package Pricing.Policy;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 import DataTypes.DateRange;
 import Guests.MembershipLevel;
