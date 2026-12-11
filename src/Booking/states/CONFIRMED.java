@@ -1,0 +1,55 @@
+package Booking.states;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import Booking.Booking;
+import Guests.MembershipLevel;
+import PaymentProcess.PaymentProcessor;
+import Pricing.Policy.PoliciesManager;
+import Pricing.Policy.RefundPolicy;
+
+public class CONFIRMED extends BookingState{
+@Override
+public void checkIn(Booking booking, LocalDate currentDate) {
+    if (currentDate.isBefore(booking.getDateRange().getFirst())) {
+        throw new InvalidStateTransitionException("Too early");
+    }else{
+        booking.setState(new CHECKED_IN());
+        System.out.println("Done.");
+    }
+}
+
+@Override
+public void markNoShow(Booking booking, LocalDate currentDate) {
+    if (currentDate.isBefore(booking.getDateRange().getFirst())) {
+        throw new InvalidStateTransitionException("Too early");
+    }else{
+        booking.setState(new NO_SHOW());
+        System.out.println("Done.");
+    }
+}
+
+@Override
+public void cancel(LocalDate currentDate, PoliciesManager policiesManager, RefundPolicy refundStrategy, PaymentProcessor processor, Booking booking) {
+    BigDecimal refund = policiesManager.ApplyRefundPlicy(
+        refundStrategy,
+        booking.getTotalAmount(),
+        booking.getDateRange(),
+        booking.getGuest().getMembershipLevel(),
+        currentDate
+    );
+
+    if (refund.compareTo(BigDecimal.ZERO) > 0) {
+        boolean refunded = processor.Refund(refund, booking.getBookingId());
+        if (!refunded) {
+            throw new IllegalStateException("Refund failed at payment gateway.");
+        }
+    }
+
+    booking.setRefundedAmount(refund);
+    booking.setState(new CANCELLED());
+    System.out.println("Done.");
+}
+
+}

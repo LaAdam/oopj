@@ -6,6 +6,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
+import Booking.states.BookingState;
+import Booking.states.PENDING;
 import DataTypes.DateRange;
 import Guests.Guest;
 import Pricing.Policy.PoliciesManager;
@@ -37,10 +39,25 @@ public class Booking {
     this.specialRequests = builder.specialRequests;
     this.totalAmount = builder.totalAmount;
     this.dateRange = builder.dateRange;
-    this.state = BookingState.PENDING;
+    this.state = new PENDING();
     }
 
+    public void setTotalAmount(BigDecimal amount){this.totalAmount = amount;}
+    public void setState(BookingState s){this.state = s;}
 
+
+
+    public String getBookingId(){return bookingId;}
+    public Guest getGuest(){return guest;}
+    public Room getRoom(){return room;}
+    public List<String> getExtras(){return extras;}
+    public String getSpecialRequests(){return specialRequests;}
+    public BigDecimal getTotalAmount(){return totalAmount;}
+    public BigDecimal getRefundedAmount(){return refundedAmount;}
+        public void setRefundedAmount(BigDecimal refund) {refundedAmount = refund;    }
+
+    
+    public DateRange getDateRange() {return dateRange;}
     //  BUILDER
 
     public static class Builder{
@@ -100,6 +117,7 @@ public class Booking {
      
  
     }
+
 
 
 }
