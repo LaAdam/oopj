@@ -1,5 +1,7 @@
 package Services;
 
+import java.math.BigDecimal;
+
 public class SuiteRoom extends Room {
     public SuiteRoom(String roomNumber, RoomStatus status) {
         super(roomNumber, status);
@@ -7,6 +9,6 @@ public class SuiteRoom extends Room {
 
     @Override
     public BigDecimal CalculateRoomCharges(int night) {
-        return null; // for you bro
+        return BigDecimal.valueOf((150+30)*night+32);
     }
 }

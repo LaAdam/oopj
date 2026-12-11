@@ -10,6 +10,6 @@ public class SingleRoom extends Room {
 
     @Override
     public BigDecimal CalculateRoomCharges(int night) {
-        return null; //edit it adam
+        return BigDecimal.valueOf(50);
     }
 }

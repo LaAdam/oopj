@@ -1,4 +1,4 @@
-package oopj.src.Guests;
+package Guests;
 public enum MembershipLevel {
 
     REGULAR,GOLD,SILVER;

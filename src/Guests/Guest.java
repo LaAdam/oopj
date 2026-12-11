@@ -1,4 +1,4 @@
-package oopj.src.Guests;
+package Guests;
 
 public class Guest {
     private final String name;
