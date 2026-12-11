@@ -3,35 +3,31 @@ package PaymentProcess;
 import java.math.BigDecimal;
 
 public class PaymentProcessor {
-    private BigDecimal finalAmount;
-    private String bookingId;
     private PaymentGateway gateway;
 
-    public PaymentProcessor(BigDecimal finalAmount,String bookingId){
-     this.finalAmount = finalAmount;
-     this.bookingId = bookingId;
+    public PaymentProcessor(PaymentGateway gateway){
+     this.gateway = gateway;
     }
     
-    public boolean Pay(){
+    public boolean Pay(BigDecimal finalAmount,String bookingId){
         try {
-            gateway.Pay(finalAmount,bookingId);
+          return  gateway.Pay(finalAmount,bookingId);
         } catch (Exception e) {
             System.out.println("payment failed due to "+e.getLocalizedMessage());
             return false;
         }
         
-      return true;
+
     }
 
-    public boolean Refund(){
+    public boolean Refund(BigDecimal finalAmount,String bookingId){
             
         try {
-            gateway.Refund(finalAmount,bookingId);
+          return  gateway.Refund(finalAmount,bookingId);
         } catch (Exception e) {
             System.out.println("refund failed due to "+e.getLocalizedMessage());
             return false;
         }
-        return true;
     }
 
     public void setGateway(PaymentGateway gateway){
