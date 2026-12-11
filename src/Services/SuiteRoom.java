@@ -9,6 +9,6 @@ public class SuiteRoom extends Room {
 
     @Override
     public BigDecimal CalculateRoomCharges(int night) {
-        return BigDecimal.valueOf((150+30)*night+32);
+        return BigDecimal.valueOf((150+30)*night+25);
     }
 }
