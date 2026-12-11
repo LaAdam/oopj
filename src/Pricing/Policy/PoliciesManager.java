@@ -11,4 +11,5 @@ private PricingPolicy PPStrategy;
 public BigDecimal ApplyPolicy(BigDecimal amount,DateRange DR, MembershipLevel tier){
     return null;
 }
+
 }
