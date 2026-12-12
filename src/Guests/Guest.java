@@ -1,6 +1,8 @@
-package Guests;
+package oopj.src.Guests;
 
-public class Guest {
+import oopj.src.Services.RoomStatus;
+import oopj.src.Notifications.BookingObserver;
+public class Guest implements BookingObserver {
     private final String name;
     private final String email;
     private String phoneNumber;
@@ -36,7 +38,11 @@ public class Guest {
     public MembershipLevel getMembershipLevel() {
         return membershipLevel;
     }
-
+@Override
+public void updateStatus(RoomStatus status)
+{
+    System.out.println("Guest notified : Booking status changed to "+status);
+}
     public static class GuestBuilder {
         private final String name;
         private final String email;

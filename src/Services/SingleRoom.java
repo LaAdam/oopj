@@ -1,4 +1,4 @@
-package Services;
+package oopj.src.Services;
 import java.math.BigDecimal;
 
 public class SingleRoom extends Room {
