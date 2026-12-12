@@ -13,6 +13,7 @@ protected CHECKED_IN(String name) {
 @Override
 public void checkOut(Booking booking) {
     booking.setState(new CHECKED_OUT("CHECKED_OUT"));
+    booking.getRoom().MarkDirty();
      System.out.println("Done.");
 
 }
