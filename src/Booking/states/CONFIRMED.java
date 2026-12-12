@@ -8,6 +8,7 @@ import Guests.MembershipLevel;
 import PaymentProcess.PaymentProcessor;
 import Pricing.Policy.PoliciesManager;
 import Pricing.Policy.RefundPolicy;
+import Services.RoomStatus;
 
 public class CONFIRMED extends BookingState{
     protected CONFIRMED(String name) {
@@ -19,6 +20,7 @@ public void checkIn(Booking booking, LocalDate currentDate) {
         throw new InvalidStateTransitionException("Too early");
     }else{
         booking.setState(new CHECKED_IN("CHECKED_IN"));
+        booking.getRoom().setStatus(RoomStatus.OCCUPIED);
         System.out.println("Done.");
     }
 }

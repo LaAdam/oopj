@@ -39,7 +39,7 @@ public abstract class Room {
 
     public abstract BigDecimal CalculateRoomCharges(int night);
 
-    protected void setStatus(RoomStatus status) {
+    public void setStatus(RoomStatus status) {
         this.status = status;
     }
 }
