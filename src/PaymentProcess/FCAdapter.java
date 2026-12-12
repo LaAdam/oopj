@@ -15,7 +15,7 @@ public static class FastPayException extends RuntimeException {
     @Override
     public Boolean Pay(BigDecimal amount, String bookingId) throws FastPayException {
         
-        amount.multiply(BigDecimal.valueOf(100));
+       amount= amount.multiply(BigDecimal.valueOf(100));
         FCreply = FC.makeTxn(bookingId,amount.longValueExact(),"nis");
         
         switch (FCreply) {
@@ -33,11 +33,12 @@ public static class FastPayException extends RuntimeException {
     @Override
     public Boolean Refund(BigDecimal amount,String bookingId) throws FastPayException{
         
-        amount.multiply(BigDecimal.valueOf(100));
+       amount = amount.multiply(BigDecimal.valueOf(100));
         if(FC.reverseTxn(bookingId,amount.longValueExact()) == 0){
-         throw new FastPayException("FatPay error: Value is in negative");
+            return true;
         }
-        return(true);
+    throw new FastPayException("FastPay error: Value is in negative");
+
     }
 
     @Override

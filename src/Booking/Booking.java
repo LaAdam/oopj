@@ -4,13 +4,16 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import Booking.states.BookingState;
 import Booking.states.PENDING;
 import DataTypes.DateRange;
 import Guests.Guest;
+import PaymentProcess.PaymentProcessor;
 import Pricing.Policy.PoliciesManager;
+import Pricing.Policy.RefundPolicy;
 import Pricing.PriceCalculation.BaseRoomPriceCalculator;
 import Pricing.PriceCalculation.ExtraBedDeco;
 import Pricing.PriceCalculation.LateCheckoutDeco;
@@ -39,22 +42,48 @@ public class Booking {
     this.specialRequests = builder.specialRequests;
     this.totalAmount = builder.totalAmount;
     this.dateRange = builder.dateRange;
-    this.state = new PENDING();
+    this.state = new PENDING("PENDING");
     }
 
     public void setTotalAmount(BigDecimal amount){this.totalAmount = amount;}
     public void setState(BookingState s){this.state = s;}
+    public void setRefundedAmount(BigDecimal refund) {refundedAmount = refund;    }
+
+
+    public void checkIn(LocalDate currenDate){
+                 state.checkIn(this, currenDate); 
+    }
+    public void checkOut(){
+         state.checkOut(this);   
+     }
+
+    public void cancel(LocalDate currentDate, PoliciesManager policiesManager, RefundPolicy refundStrategy, PaymentProcessor processor) 
+    {
+          state.cancel(currentDate, policiesManager, refundStrategy, processor, this);             
+    
+    }
+    public void markNoShow(LocalDate currDate){
+        
+         state.markNoShow(this, currDate);
+    
+    }
+    public void pay(PaymentProcessor processor) {
+    
+        state.pay(processor, this);
+}
 
 
 
+
+
+    public String getState(){return state.getName();}
     public String getBookingId(){return bookingId;}
     public Guest getGuest(){return guest;}
     public Room getRoom(){return room;}
-    public List<String> getExtras(){return extras;}
+    public List<String> getExtras(){return Collections.unmodifiableList(extras);}
     public String getSpecialRequests(){return specialRequests;}
     public BigDecimal getTotalAmount(){return totalAmount;}
     public BigDecimal getRefundedAmount(){return refundedAmount;}
-        public void setRefundedAmount(BigDecimal refund) {refundedAmount = refund;    }
 
     
     public DateRange getDateRange() {return dateRange;}
@@ -70,11 +99,8 @@ public class Booking {
 
     private List<String> extras=new ArrayList<>();
     private String specialRequests;
-    private BookingState state;
-
     private BigDecimal totalAmount;
     PriceCalculator Calcu;
-    PoliciesManager policiesManager;
 
 
     //observers

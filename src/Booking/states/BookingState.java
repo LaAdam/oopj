@@ -9,10 +9,15 @@ import Pricing.Policy.RefundPolicy;
 
 
 public abstract class BookingState {
- private final String name = "state";
+ private String name = "state";
  public String getName(){
     return name;
  }
+
+ protected BookingState(String name) {
+        this.name = name;
+    }
+
  public void pay(PaymentProcessor processor, Booking booking) {
         throw new InvalidStateTransitionException(
             "Cannot pay for a booking in " + name + " state."

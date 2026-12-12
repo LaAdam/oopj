@@ -10,12 +10,15 @@ import Pricing.Policy.PoliciesManager;
 import Pricing.Policy.RefundPolicy;
 
 public class CONFIRMED extends BookingState{
+    protected CONFIRMED(String name) {
+        super(name);
+    }
 @Override
 public void checkIn(Booking booking, LocalDate currentDate) {
     if (currentDate.isBefore(booking.getDateRange().getFirst())) {
         throw new InvalidStateTransitionException("Too early");
     }else{
-        booking.setState(new CHECKED_IN());
+        booking.setState(new CHECKED_IN("CHECKED_IN"));
         System.out.println("Done.");
     }
 }
@@ -25,7 +28,7 @@ public void markNoShow(Booking booking, LocalDate currentDate) {
     if (currentDate.isBefore(booking.getDateRange().getFirst())) {
         throw new InvalidStateTransitionException("Too early");
     }else{
-        booking.setState(new NO_SHOW());
+        booking.setState(new NO_SHOW("NO_SHOW"));
         System.out.println("Done.");
     }
 }
@@ -48,7 +51,7 @@ public void cancel(LocalDate currentDate, PoliciesManager policiesManager, Refun
     }
 
     booking.setRefundedAmount(refund);
-    booking.setState(new CANCELLED());
+    booking.setState(new CANCELLED("CANCELLED"));
     System.out.println("Done.");
 }
 
