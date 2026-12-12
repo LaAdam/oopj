@@ -2,19 +2,25 @@ package UI;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 import Booking.Booking;
 
 public class BookingRepository {
-private Map<String,Booking> Bookings;
+private Map<String,Booking> Bookings = new HashMap<>();
 
 public void save(Booking booking){
+    Bookings.put(booking.getBookingId(),booking);
 
 }
 
 public Collection<Booking> getAll(){
 
 return Collections.unmodifiableCollection(Bookings.values());
+}
+
+public Booking getByID(String bookingId){
+    return Bookings.get(bookingId);
 }
 }

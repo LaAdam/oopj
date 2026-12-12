@@ -8,7 +8,7 @@ import DataTypes.DateRange;
 import Guests.MembershipLevel;
 
 public class PoliciesManager {
-private PricingPolicy PPStrategy;
+private static PricingPolicy PPStrategy;
 
 public BigDecimal ApplyPolicy(BigDecimal amount,DateRange DR, MembershipLevel tier){
     return PPStrategy.calculateFinalPrice(amount, DR, tier).setScale(2,RoundingMode.HALF_UP);
@@ -18,7 +18,7 @@ public BigDecimal ApplyRefundPlicy(RefundPolicy refundStrategy,BigDecimal amount
  return refundStrategy.calculateFinalRefund(amount, DR, tier, currentDate).setScale(2,RoundingMode.HALF_UP);
 }
 
-public void setPricingPolicy(PricingPolicy strategy){
+public static void setPricingPolicy(PricingPolicy strategy){
     PPStrategy = strategy;
 }
 

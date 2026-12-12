@@ -1,7 +1,7 @@
-package oopj.src.Guests;
+package Guests;
 
-import oopj.src.Services.RoomStatus;
-import oopj.src.Notifications.BookingObserver;
+import Services.RoomStatus;
+import Notifications.BookingObserver;
 public class Guest implements BookingObserver {
     private final String name;
     private final String email;

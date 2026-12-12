@@ -76,7 +76,7 @@ public class Booking {
 
 
 
-    public String getState(){return state.getName();}
+    public BookingState getState(){return state;}
     public String getBookingId(){return bookingId;}
     public Guest getGuest(){return guest;}
     public Room getRoom(){return room;}

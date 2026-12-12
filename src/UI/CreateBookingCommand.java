@@ -1,36 +1,62 @@
 package UI;
 
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Scanner;
 
 import Booking.Booking;
 import Guests.Guest;
 import Guests.MembershipLevel;
 import Pricing.Policy.PoliciesManager;
-import Services.DoubleRoom;
 import Services.Room;
-import Services.RoomStatus;
+
 
 
 public class CreateBookingCommand extends  Command{
-     BookingRepository repository;
-     PoliciesManager PPM;
-    CreateBookingCommand(BookingRepository repository,PoliciesManager PPM){
-        this.PPM = PPM; this.repository = repository;
+     private BookingRepository repository;
+     private PoliciesManager PPM;
+     private Map<String,Room> Rooms;
+    public CreateBookingCommand(BookingRepository repository,PoliciesManager PPM,Map<String,Room> Rooms){
+        this.PPM = PPM; this.repository = repository; this.Rooms = Rooms;
+
     }
     @Override
     public void execute() {
-                Scanner scanner = new Scanner(System.in);
+        
+        Scanner scanner = new Scanner(System.in);
         this.repository = repository;
          
 
         System.out.print("Enter Booking ID: ");
         String bookingId = scanner.nextLine().trim();
 
-        //for debugging purposes
-        Guest guest = new Guest.GuestBuilder("Ahmed Mahmoud", "email@gmail.com", MembershipLevel.GOLD).build();
-        Room room = new DoubleRoom("600",RoomStatus.AVAILABLE);
+System.out.print("Enter Guest Name: ");
+        String guestName = scanner.nextLine().trim();
 
+        System.out.print("Enter Guest Email: ");
+        String email = scanner.nextLine().trim();
+
+        System.out.print("Enter Guest Phone Number (press Enter to skip): ");
+        String phone = scanner.nextLine().trim();
+
+        System.out.print("Membership Level (REGULAR / SILVER / GOLD): ");
+        MembershipLevel level = MembershipLevel.valueOf(scanner.nextLine().trim().toUpperCase());
+
+        Guest.GuestBuilder guestBuilder = new Guest.GuestBuilder(guestName, email, level);
+        if (!phone.isEmpty()) {
+            guestBuilder.SetPhoneNumber(phone);
+        }
+        Guest guest = guestBuilder.build();
+
+
+        System.out.print("Enter Room Number: ");
+        String roomNumber = scanner.nextLine().trim();
+        Room room = Rooms.get(roomNumber);
+
+
+        if (!room.CanBeBooked()) {
+            throw new IllegalStateException("Room " + roomNumber + " cannot be booked (status: " + room.getStatus() + ").");
+        }
   
         System.out.print("Check-in Date (YYYY-MM-DD): ");
         LocalDate checkInDate = LocalDate.parse(scanner.nextLine().trim());
@@ -64,5 +90,8 @@ public class CreateBookingCommand extends  Command{
          Booking booking = builder.build();
          booking.setTotalAmount(PPM.ApplyPolicy(booking.getTotalAmount(), booking.getDateRange(), guest.getMembershipLevel()));
          repository.save(booking);
+         System.out.println("Booking [" + booking.getBookingId() + "] created. Total: " + booking.getTotalAmount());
     }
+     @Override
+    public String getCommand(){return "CreateBooking";}
 }

@@ -1,5 +1,5 @@
-package oopj.src.Services;
-import oopj.src.Notifications.BookingObserver;
+package Services;
+import Notifications.BookingObserver;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

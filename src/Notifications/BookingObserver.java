@@ -1,6 +1,6 @@
-package oopj.src.Notifications;
+package Notifications;
 
-import oopj.src.Services.RoomStatus;
+import Services.RoomStatus;
 
 public interface BookingObserver {
 
