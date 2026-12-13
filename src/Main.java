@@ -191,11 +191,9 @@ while(!quit){
     }
     break;
     case 10:
-        //MOHAMMED IMPLMENT LOADING SYSTEM
         File file = new File("rooms.txt");
         try {
             Scanner fileScanner = new Scanner(file);
-            // Implementation for loading room data
         } catch (FileNotFoundException e) {
             System.out.println("File not found: " + e.getMessage());
         }
