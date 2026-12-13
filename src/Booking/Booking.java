@@ -49,7 +49,12 @@ public class Booking {
     public void setState(BookingState s){this.state = s;}
     public void setRefundedAmount(BigDecimal refund) {refundedAmount = refund;    }
 
-
+    public void print(){System.out.print("Booking id:"+bookingId+" | Room type: "+ room.getClass().getSimpleName() +" | extras: ");
+    for(String extra:extras){
+    System.out.print(extra+ ",");
+    }
+    System.out.println(( specialRequests!=null ? (" | " + specialRequests):" | "   ) + "Total amount: "+totalAmount + (refundedAmount.equals(BigDecimal.ZERO) ? "":" | Refunded amount: "+refundedAmount));
+    }
     public void checkIn(LocalDate currenDate){
                  state.checkIn(this, currenDate); 
     }

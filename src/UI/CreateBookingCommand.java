@@ -27,8 +27,8 @@ public class CreateBookingCommand extends  Command{
         this.repository = repository;
          
 
-        System.out.print("Enter Booking ID: ");
-        String bookingId = scanner.nextLine().trim();
+    
+        String bookingId = repository.generateID();
 
 System.out.print("Enter Guest Name: ");
         String guestName = scanner.nextLine().trim();

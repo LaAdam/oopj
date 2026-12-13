@@ -26,4 +26,7 @@ public Booking getByID(String bookingId){
     System.out.println("Booking doesn\'t exist");
     return null;
 }
+public String generateID(){
+   return  Integer.toString(Bookings.size());
+}
 }
