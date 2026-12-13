@@ -2,6 +2,8 @@
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import java.io.File; 
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import PaymentProcess.FCAdapter;
@@ -141,6 +143,13 @@ while(!quit){
     break;
     case 10:
         //MOHAMMED IMPLMENT LOADING SYSTEM
+        File file = new File("rooms.txt");
+        try {
+            Scanner fileScanner = new Scanner(file);
+            // Implementation for loading room data
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found: " + e.getMessage());
+        }
     break;
     case 11:
         quit = true;

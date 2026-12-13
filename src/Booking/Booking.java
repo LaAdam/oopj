@@ -20,7 +20,6 @@ import Pricing.PriceCalculation.LateCheckoutDeco;
 import Pricing.PriceCalculation.PickupDeco;
 import Pricing.PriceCalculation.PriceCalculator;
 import Services.Room;
-
 public class Booking {
     private String bookingId;
     private Guest guest;
