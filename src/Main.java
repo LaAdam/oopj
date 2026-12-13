@@ -54,7 +54,7 @@ while(!quit){
                  + "5)\tCheckout a booking\n"
                  + "6)\tMark a booking no show\n"
                  + "7)\tChange pricing policy (current Pricing policy: "+policy.getPricingPolicy()+")\n"
-                 + "8)\tChange the payment provider (current payment provider: "+PP.getGateway()+"\n"
+                 + "8)\tChange the payment provider (current payment provider: "+PP.getGateway()+")\n"
                  + "9)\tSee available rooms\n"
                  + "10)\tLoad rooms\n"
                  +"11)\tQuit");
@@ -122,13 +122,13 @@ while(!quit){
             }
     break;
     case 7:
-        if(policy.getPricingPolicy() == "StandardPolicy")
+        if(policy.getPricingPolicy().equals("StandardPolicy"))
         policy.setPricingPolicy(ramdan_policy);
     else
         policy.setPricingPolicy(standard_policy);
     break;
     case 8:
-        if(PP.getGateway() == "GlobalPay")
+        if(PP.getGateway().equals("GlobalPay"))
             PP.setGateway(FC);
         else
             PP.setGateway(GPG);
@@ -146,7 +146,7 @@ while(!quit){
         quit = true;
         break;
     default:
-        System.out.println("Invalid choice. Please enter 1-9.");
+        System.out.println("Invalid choice. Please enter 1-11.");
 }
             
 }
