@@ -1,5 +1,3 @@
-# HotelHub room configuration
-# Format: TYPE;ROOM_NUMBER[;STATUS]   (STATUS defaults to AVAILABLE)
 SINGLE;101
 SINGLE;102
 SINGLE;103

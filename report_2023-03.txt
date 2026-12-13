@@ -1,0 +1,11 @@
+========================================
+  MONTHLY HOTEL REPORT (2023-03)
+========================================
+Total Rooms         : 0
+Days in Month       : 31
+Booked Room-Nights  : 0 / 0
+Occupancy Rate      : 0%
+Gross Revenue       : 0.00
+Refunds             : 0.00
+Net Revenue         : 0.00
+========================================

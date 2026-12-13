@@ -17,7 +17,7 @@ public class RoomLoader {
         if (factories == null || factories.isEmpty()) {
             throw new IllegalArgumentException("Room factories map must not be empty");
         }
-        this.factories = Map.copyOf(factories);
+        this.factories = Map.copyOf(factories) ;
     }
 
     public List<Room> loadFromFile(Path filePath, Map<String, Room> roomsByNumber) {

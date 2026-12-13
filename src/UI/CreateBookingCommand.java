@@ -61,9 +61,30 @@ System.out.print("Enter Guest Name: ");
         System.out.print("Check-in Date (YYYY-MM-DD): ");
         LocalDate checkInDate = LocalDate.parse(scanner.nextLine().trim());
 
+        
+
+
         System.out.print("Number of Nights: ");
         int nights = Integer.parseInt(scanner.nextLine().trim());
 
+
+        LocalDate newStart = checkInDate;
+LocalDate newEnd = checkInDate.plusDays(nights);
+
+for (Booking existing : repository.getAll()) {
+    
+    if (existing.getState().getName().equals("CANCELLED") || existing.getState().getName().equals("NO_SHOW")) {
+        continue;
+    }
+
+    if (existing.getRoom().getRoomNumber().equals(roomNumber)) {
+        LocalDate existingStart = existing.getDateRange().getFirst();
+        LocalDate existingEnd = existing.getDateRange().getSecond();
+        if (newStart.isBefore(existingEnd) && newEnd.isAfter(existingStart)) {
+            throw new IllegalStateException("Room " + roomNumber + " is already booked for overlapping dates.");
+        }
+    }
+}
         Booking.Builder builder = new Booking.Builder(bookingId, guest, room, checkInDate, nights);
 
         System.out.print("Add Extra Bed? (y/n): ");
