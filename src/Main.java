@@ -1,6 +1,8 @@
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 import PaymentProcess.FCAdapter;
 import PaymentProcess.GPGAdapter;
@@ -21,30 +23,133 @@ public class Main {
 
     public static void main(String[] args) {
         Map<String,Room> Rooms = new HashMap<>();
+        Scanner scanner = new Scanner(System.in);
 
         BookingRepository BR = new BookingRepository();
-        PricingPolicy Standard_policy = new StandardPolicy();
-        PricingPolicy Ramdan_policy = new RamadanPolicy();
+        PricingPolicy standard_policy = new StandardPolicy();
+        PricingPolicy ramdan_policy = new RamadanPolicy();
 
         RefundPolicy Standard_RPolicy = new StandardRPolicy();
         RefundPolicy GoldMember = new GoldRPolicy();
 
         PoliciesManager policy = new PoliciesManager();
-        PoliciesManager.setPricingPolicy(Standard_policy);
+        PoliciesManager.setPricingPolicy(standard_policy);
         
 
         FCAdapter FC = new FCAdapter();
         GPGAdapter GPG = new GPGAdapter();
 
         PaymentProcessor PP = new PaymentProcessor(GPG);
+        
 
-        Command comand1 = new CreateBookingCommand(BR,policy,Rooms);
 
-        comand1.execute();
+Boolean quit = false;
+int choice;
+while(!quit){
+    System.out.println("\nWhat would you like to do?");
+    System.out.println("1)\tCreate booking\n"
+                 + "2)\tPay a booking\n"
+                 + "3)\tCancel booking\n"
+                 + "4)\tCheckin a booking\n"
+                 + "5)\tCheckout a booking\n"
+                 + "6)\tMark a booking no show\n"
+                 + "7)\tChange pricing policy (current Pricing policy: "+policy.getPricingPolicy()+")\n"
+                 + "8)\tChange the payment provider (current payment provider: "+PP.getGateway()+"\n"
+                 + "9)\tSee available rooms\n"
+                 + "10)\tLoad rooms\n"
+                 +"11)\tQuit");
+     choice = scanner.nextInt();
+    switch (choice) {
+    case 1:
+        try {
+         Command CreateBooking = new CreateBookingCommand(BR, policy, Rooms);
+         CreateBooking.execute();
 
-            BR.getByID("69420").pay(PP);
+        } catch (Exception e) {
+            System.out.print("Booking failed due to: "+e.getLocalizedMessage());
+        }
+         
+    break;
+    case 2:
+        System.out.print("Enter the booking's id:");
+        System.out.println(BR.getAll());
+        if(BR.getByID(scanner.next()) != null)
+            try {
+                BR.getByID(scanner.next()).pay(PP);
+            } catch (Exception e) {
+                System.out.println("Action failed due to: "+e.getLocalizedMessage());
+            }
             
-
+    break;
+    case 3:
+        System.out.print("Enter the booking's id:");
+        System.out.println(BR.getAll());
+        if(BR.getByID(scanner.next()) != null)
+            try{
+            BR.getByID(scanner.next()).cancel(LocalDate.now(), policy, GoldMember, PP);
+             } catch (Exception e) {
+                System.out.println("Action failed due to: "+e.getLocalizedMessage());
+            }
+    break;
+    case 4:
+        System.out.print("Enter the booking's id:");
+        System.out.println(BR.getAll());
+        if(BR.getByID(scanner.next()) != null)
+            try{
+            BR.getByID(scanner.next()).checkIn(LocalDate.now());
+            } catch (Exception e) {
+                System.out.println("Action failed due to: "+e.getLocalizedMessage());
+            }
+    break;
+    case 5:
+        System.out.print("Enter the booking's id:");
+        System.out.println(BR.getAll());
+        if(BR.getByID(scanner.next()) != null)
+            try{
+            BR.getByID(scanner.next()).checkOut();
+             } catch (Exception e) {
+                System.out.println("Action failed due to: "+e.getLocalizedMessage());
+            }
+    break;
+    case 6:
+        System.out.print("Enter the booking's id:");
+        System.out.println(BR.getAll());
+        if(BR.getByID(scanner.next()) != null)
+            try{
+            BR.getByID(scanner.next()).markNoShow(LocalDate.now());
+            } catch (Exception e) {
+                System.out.println("Action failed due to: "+e.getLocalizedMessage());
+            }
+    break;
+    case 7:
+        if(policy.getPricingPolicy() == "StandardPolicy")
+        policy.setPricingPolicy(ramdan_policy);
+    else
+        policy.setPricingPolicy(standard_policy);
+    break;
+    case 8:
+        if(PP.getGateway() == "GlobalPay")
+            PP.setGateway(FC);
+        else
+            PP.setGateway(GPG);
+    break;
+    case 9:
+        for (Room room : Rooms.values()) {
+    if (room.CanBeBooked()) 
+        System.out.println(room.getRoomNumber()+"| Type:"+room.getClass());
+    }
+    break;
+    case 10:
+        //MOHAMMED IMPLMENT LOADING SYSTEM
+    break;
+    case 11:
+        quit = true;
+        break;
+    default:
+        System.out.println("Invalid choice. Please enter 1-9.");
+}
+            
+}
         
     
     }

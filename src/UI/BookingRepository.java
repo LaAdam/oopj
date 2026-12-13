@@ -21,6 +21,9 @@ return Collections.unmodifiableCollection(Bookings.values());
 }
 
 public Booking getByID(String bookingId){
-    return Bookings.get(bookingId);
+    if(Bookings.containsKey(bookingId))
+     return Bookings.get(bookingId);
+    System.out.println("Booking doesn\'t exist");
+    return null;
 }
 }
